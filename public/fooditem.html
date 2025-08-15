@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Items</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script src="cart.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">KDR Food Delivery</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="fooditem.html">Food Items</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="billpayment.html">Payment</a></li>
+                <li><a href="bookingconformation.html">Booking</a></li>
+                <li><a href="message.html">Messages</a></li>
+            </ul>
+        </div>
+    </nav>
+<br><br><br><br><br><br>
+  <!-- Search Bar -->
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search food, ice creams, drinks..." onkeyup="searchFood()">
+</div>
+
+<!-- Food Menu Section -->
+<section class="food-menu">
+    <h2>Our Menu</h2>
+
+    
+
+<!-- Food Items Grid -->
+<div class="food-grid" id="foodItemsContainer">
+
+    <!-- Non-Veg Items -->
+    <div class="food-item" data-category="food">
+        <img src="food/Chicken Biryani.jpg" alt="Chicken Biryani">
+        <h3>Chicken Biryani</h3>
+        <p class="price">₹200</p>
+        <button onclick="addToCart('Chicken Biryani', 200)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="food">
+        <img src="food/Mutton Biryani.jpg" alt="Mutton Biryani">
+        <h3>Mutton Biryani</h3>
+        <p class="price">₹280</p>
+        <button onclick="addToCart('Mutton Biryani', 280)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="food">
+        <img src="food/Chicken Drumsticks.jpg" alt="Chicken Curry">
+        <h3>Chicken Drum sticks</h3>
+        <p class="price">₹180</p>
+        <button onclick="addToCart('Chicken Curry', 180)">Add to Cart</button>
+    </div>
+
+    <!-- Veg Items -->
+    <div class="food-item" data-category="food">
+        <img src="food/Fish Biryani.jpg" alt="Paneer Butter Masala">
+        <h3>fish biryani</h3>
+        <p class="price">₹300</p>
+        <button onclick="addToCart('Paneer Butter Masala', 160)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="food">
+        <img src="food/Egg Biryani.jpg" alt="Veg Biryani">
+        <h3>Egg Biryani</h3>
+        <p class="price">₹140</p>
+        <button onclick="addToCart('Veg Biryani', 140)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="food">
+        <img src="food/veg/Dal.jpg" alt="Aloo Paratha">
+        <h3>Dal</h3>
+        <p class="price">₹30</p>
+        <button onclick="addToCart('Aloo Paratha', 90)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="food">
+        <img src="food/veg/Fried Rice.jpg" alt="Aloo Paratha">
+        <h3>Fried rice</h3>
+        <p class="price">₹100</p>
+        <button onclick="addToCart('Aloo Paratha', 90)">Add to Cart</button>
+    </div>
+    <div class="food-item" data-category="food">
+        <img src="food/veg/Potato.jpg" alt="Aloo Paratha">
+        <h3>potato</h3>
+        <p class="price">₹30</p>
+        <button onclick="addToCart('Aloo Paratha', 90)">Add to Cart</button>
+    </div>
+    <div class="food-item" data-category="food">
+        <img src="food/veg/kaju Currry.jpg" alt="Aloo Paratha">
+        <h3>kaju curry</h3>
+        <p class="price">₹50</p>
+        <button onclick="addToCart('Aloo Paratha', 90)">Add to Cart</button>
+    </div>
+
+    <!-- Chinese -->
+    <div class="food-item" data-category="chinese">
+        <img src="food/chinnes/Noodles.jpg" alt="Hakka Noodles">
+        <h3>Hakka Noodles</h3>
+        <p class="price">₹120</p>
+        <button onclick="addToCart('Hakka Noodles', 120)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="chinese">
+        <img src="food/chinnes/Manchurian.jpg" alt="Veg Manchurian">
+        <h3>Veg Manchurian</h3>
+        <p class="price">₹130</p>
+        <button onclick="addToCart('Veg Manchurian', 130)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="chinese">
+        <img src="food/chinnes/Momos.jpg" alt="Fried Rice">
+        <h3>momos</h3>
+        <p class="price">₹150</p>
+        <button onclick="addToCart('Fried Rice', 150)">Add to Cart</button>
+    </div>
+
+    <!-- Ice Creams -->
+    <div class="food-item" data-category="icecream">
+        <img src="food/ice creams/chocolate.jpg" alt="Chocolate Ice Cream">
+        <h3>Chocolate Ice Cream</h3>
+        <p class="price">₹120</p>
+        <button onclick="addToCart('Chocolate Ice Cream', 120)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="icecream">
+        <img src="food/ice creams/chocolate1.jpg" alt="Vanilla Ice Cream">
+        <h3>Vanilla Ice Cream</h3>
+        <p class="price">₹100</p>
+        <button onclick="addToCart('Vanilla Ice Cream', 100)">Add to Cart</button>
+    </div>
+
+    <!-- Drinks -->
+    <div class="food-item" data-category="drinks">
+        <img src="food/cool/lemon.jpg" alt="Lemon Juice">
+        <h3>Lemon Juice</h3>
+        <p class="price">₹50</p>
+        <button onclick="addToCart('Lemon Juice', 50)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="drinks">
+        <img src="food/cool/orange.jpg" alt="Orange Juice">
+        <h3>Orange Juice</h3>
+        <p class="price">₹50</p>
+        <button onclick="addToCart('Orange Juice', 50)">Add to Cart</button>
+    </div>
+
+    <div class="food-item" data-category="drinks">
+        <img src="food/cool/watermelon.jpg" alt="Watermelon Juice">
+        <h3>Watermelon Juice</h3>
+        <p class="price">₹30</p>
+        <button onclick="addToCart('Watermelon Juice', 30)">Add to Cart</button>
+    </div>
+
+</div>
+
+
+</section>
+
+<script>
+    function searchFood() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let foodItems = document.querySelectorAll(".food-item");
+
+        foodItems.forEach(item => {
+            let name = item.querySelector("h3").innerText.toLowerCase();
+            if (name.includes(input)) {
+                item.style.display = "block";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

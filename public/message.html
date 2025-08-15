@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">KDR Food Delivery</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="fooditem.html">Food Items</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="billpayment.html">Payment</a></li>
+                <li><a href="bookingconformation.html">Booking</a></li>
+                <li><a href="message.html">Messages</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Send Messages -->
+    <section class="messages">
+        <div class="container">
+            <h2>Send Message</h2>
+            <button onclick="sendMessage()">Send SMS</button>
+            <button onclick="sendWhatsApp()">Send WhatsApp</button>
+        </div>
+    </section>
+
+</body>
+</html>

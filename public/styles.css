@@ -1,0 +1,532 @@
+/* Global Styles */
+/* Reset default margin and padding */
+body, h2 {
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar Styling */
+#navbar {
+    background: #ff6600;
+    color: white;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+#navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+#navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Mobile Menu */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+}
+
+/* Hero Section */
+#hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.content h1 {
+    font-size: 50px;
+    animation: fadeInDown 1s;
+}
+
+.content p {
+    font-size: 20px;
+    animation: fadeInUp 1s;
+}
+
+.btn {
+    background: red;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: darkred;
+}
+
+/* Center Title */
+.food-menu h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* Search Bar */
+.search-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#searchInput {
+    width: 60%;
+    max-width: 500px;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ff6600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+#searchInput:focus {
+    border-color: #cc5500;
+    box-shadow: 0 0 8px rgba(255, 102, 0, 0.5);
+}
+
+/* Category Tabs */
+.menu-tabs {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.menu-tabs button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.menu-tabs button:hover {
+    background: #cc5500;
+}
+
+.menu-tabs button.active {
+    background: #222;
+}
+
+/* Food Grid - 3 Columns Layout */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Food Item Styling */
+.food-item {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Food Image */
+.food-item img {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Food Details */
+.food-item h3 {
+    font-size: 1.4rem;
+    margin: 10px 0;
+}
+
+.food-item .price {
+    font-size: 1.2rem;
+    color: #ff6600;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Add to Cart Button */
+.food-item button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.food-item button:hover {
+    background: #cc5500;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .food-grid {
+        grid-template-columns: repeat(1, 1fr); /* 1 item per row on mobiles */
+    }
+
+    #searchInput {
+        width: 80%;
+    }
+}
+
+
+/* ✅ Popup Message Styles */
+.popup-message {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 9999;
+}
+
+.popup-message.success {
+    background-color: #4CAF50; /* Green for success */
+}
+
+.popup-message.error {
+    background-color: #E74C3C; /* Red for error */
+}
+
+
+
+
+/* Cart Container */
+.cart-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+}
+
+.cart-container:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Cart Header */
+.cart-header h2 {
+    font-size: 24px;
+    color: #222;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* Cart Items */
+#cart-items {
+    list-style: none;
+    padding: 0;
+}
+
+#cart-items li {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+}
+
+#cart-items li:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Cart Item Name & Quantity */
+.cart-item-details {
+    flex-grow: 1;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Button Container */
+.cart-item-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Quantity Buttons */
+.decrease-btn,
+.increase-btn {
+    background: linear-gradient(135deg, #ff9800, #e68900);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.decrease-btn:hover,
+.increase-btn:hover {
+    background: linear-gradient(135deg, #e68900, #ff9800);
+    transform: scale(1.1);
+}
+
+/* Remove Button */
+.remove-btn {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.remove-btn:hover {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    transform: scale(1.1);
+}
+
+/* Total Price */
+.total-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* Clear & Checkout Buttons */
+.clear-btn, .checkout-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    margin-top: 10px;
+}
+
+.clear-btn {
+    background: linear-gradient(135deg, #ff3d00, #d32f2f);
+    color: white;
+}
+
+.clear-btn:hover {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    transform: scale(1.05);
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #00c853, #009624);
+    color: white;
+}
+
+.checkout-btn:hover {
+    background: linear-gradient(135deg, #009624, #00701a);
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+
+/* Payment Container - Fully Centered */
+.payment-container {
+    background: white;
+    width: 100%;
+    max-width: 400px; /* Adjust width */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.payment-container h2 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Payment Form */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.payment-form label {
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.payment-form input, .payment-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+}
+
+.payment-form input:focus, .payment-form select:focus {
+    border-color: #ff5e62;
+    outline: none;
+    box-shadow: 0px 0px 5px rgba(255, 94, 98, 0.5);
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.payment-method {
+    width: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    background: #f8f9fa;
+}
+
+.payment-method:hover, .payment-method.active {
+    background: #ff5e62;
+    color: white;
+    border-color: #ff5e62;
+}
+
+/* Pay Button */
+.pay-btn {
+    background: #28a745;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+    width: 100%;
+}
+
+.pay-btn:hover {
+    background: #218838;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 480px) {
+    .payment-container {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .payment-methods {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .payment-method {
+        width: 45%;
+        margin-bottom: 10px;
+    }
+}
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="cart.js" defer></script>
+
+</head>
+<style>
+
+</style>
+<body onload="loadCartItems()">
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">KDR Food Delivery</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="fooditem.html">Food Items</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="billpayment.html">Payment</a></li>
+                <li><a href="bookingconformation.html">Booking</a></li>
+                <li><a href="message.html">Messages</a></li>
+            </ul>
+        </div>
+    </nav>
+<br><br><br><br><br>
+    <!-- Cart Section -->
+    <section class="cart-container">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+        </div>
+        <ul id="cart-items"></ul>
+        <p class="total-price">Total: ₹<span id="total-price">0</span></p>
+        <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        <a href="billpayment.html" class="checkout-btn">Proceed to Payment</a>
+    </section>
+    
+</body>
+</html>

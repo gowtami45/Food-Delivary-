@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="bookingconformation.js"></script>
+</head>
+<style>
+    .confirmation-container {
+    background: white;
+    width: 50%;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 50px;
+}
+
+h2 {
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #28a745;
+    color: white;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+</style>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">KDR Food Delivery</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="fooditem.html">Food Items</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="billpayment.html">Payment</a></li>
+                <li><a href="bookingconformation.html">Booking</a></li>
+                <li><a href="message.html">Messages</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <br><br><br><br><br>
+    <center>
+        <div class="confirmation-container">
+            <h2>Booking Confirmation</h2>
+            <p><strong>Name:</strong> <span id="customerName"></span></p>
+            <h3>Ordered Items</h3>
+            <ul id="orderedItems"></ul>
+            <p><strong>Total Amount:</strong> ₹<span id="totalPrice"></span></p>
+            <p><strong>Order Time:</strong> <span id="orderTime"></span></p>
+        </div>
+    </center>
+
+</body>
+</html>
